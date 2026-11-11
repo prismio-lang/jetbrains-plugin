@@ -405,6 +405,38 @@ public class PrismioLexerTest extends TestCase {
     assertEquals(List.of(PrismioTypes.INTEGER, TokenType.BAD_CHARACTER), types("1;"));
   }
 
+  /**
+   * Syntax added in the language's 0.3.0 is made of tokens the lexer already has: `..` in a pattern is the range
+   * token, `?` after a call is the optional mark, `=>` ends a match arm that has no braces, `struct` inside a struct
+   * is the keyword. The editor must read each as the compiler does, and cover every byte.
+   */
+  public void testNestedStructsPatternsTuplesAndTry() {
+    assertTrue(types("let Point { x, .. }").contains(PrismioTypes.RANGE));
+    assertEquals(List.of("let", "Point", "{", "x", ",", "..", "}"), texts("let Point { x, .. }"));
+    assertTrue(types("let n = parse(s)?").contains(PrismioTypes.OPTIONAL));
+    assertTrue(types("Shape.Circle => print(),").contains(PrismioTypes.FAT_ARROW));
+    assertEquals(List.of("size", ":", "struct", "{", "w", ":", "Int", "}"), texts("size: struct { w: Int }"));
+    assertEquals(List.of("let", "(", "a", ",", "b", ")", "=", "t", ".", "0"), texts("let (a, b) = t.0"));
+    assertCoversInput("""
+        struct Window {
+            size: struct { w: Int, h: Int }
+            struct Limits { max: Int }
+            limits: Limits
+        }
+        fn main() -> Result<Int, String> {
+            let Point { x, y: why, .. } = p
+            let (q, r) = divmod(17, 5)
+            let n = parse(s)?
+            let word = match q { 1 => "one", _ => "many" }
+            match n {
+                1 => out = 1,
+                _ =>
+            }
+            return Result.Ok(t.0.1)
+        }
+        """);
+  }
+
   public void testLexerCoversEveryByteOfARealisticFile() {
     assertCoversInput("""
         // A file exercising most of the grammar.

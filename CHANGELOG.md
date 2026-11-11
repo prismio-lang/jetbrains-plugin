@@ -3,6 +3,13 @@
 What changes in the Prismio plugin for JetBrains IDEs. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+Nothing changes in the plugin for the compiler's 0.3.0 syntax (nested structs, destructuring `let`, tuples, `if` and `match`
+as values, `?`, and `match` without parentheses or braces): it is made of tokens the lexer already has, and the lexer test now
+reads each (`..` in a pattern, `?`, `=>` ending an arm, `struct` as a field's type). Outline, hover, completion and Reformat
+Code are the server's, and need a toolchain that ships 0.3.0.
+
 ## [0.2.0] - 2026-11-10
 
 The plugin is a client of the compiler's language server, `prismio lsp`, now. Everything that has to understand the
