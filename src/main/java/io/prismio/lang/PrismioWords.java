@@ -82,7 +82,8 @@ public final class PrismioWords {
       "async", "await", "scope", "join",
       "export", "naked", "section", "align", "repr", "packed",
       "volatile",
-      "codeset", "typelist", "workload", "setup", "measure", "asm");
+      "codeset", "typelist", "workload", "setup", "measure", "asm",
+      "module", "prelude", "freestanding", "runtime", "lang");
 
   /**
    * Built-in types — {@code typeFromSemKey} and {@code typeFromAnnotation} in
