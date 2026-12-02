@@ -200,8 +200,8 @@ final class PrismioLspFeatures {
           public boolean shouldFormatThisFileExclusivelyByServer(@NotNull VirtualFile file, boolean ideCanFormatThisFileItself,
               boolean serverExplicitlyWantsToFormatThisFile) {
             // The platform's default is the server only for plain text and files the IDE has no formatter for; the plugin has
-            // an indenter, and Reformat Code is `prismio fmt`'s.
-            return "psm".equals(file.getExtension());
+            // indenters, and Reformat Code is `prismio fmt`'s, for a manifest as for a source.
+            return PrismioLspClientDescriptor.handles(file);
           }
         } : LspFormattingDisabled.INSTANCE;
       }

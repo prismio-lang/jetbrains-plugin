@@ -10,21 +10,12 @@ import org.jetbrains.annotations.NotNull;
 /**
  * Semantic colours for a manifest.
  *
- * <p>The lexer emits a plain identifier for every name in a manifest, because
- * UMS has no keywords. This decides which of them the manifest system actually
- * recognises *at that position* — `library` is a target kind inside `targets`
- * and a linker input inside `link`, and only one of the two is right in a given
- * place.
+ * <p>The lexer emits a plain identifier for every name in a manifest, because UMS has no keywords. This colours each
+ * by its position: an outer block, a block inside it, a key, a call, a declared constant, a bare value.
  *
- * <p>A value the compiler would refuse -- {@code runtime = "yes"}, a host outside
- * {@code .prismio/}, a {@code .cpp} native source -- is not judged here: the language server
- * publishes the compiler's own {@code UMS####} diagnostics for the manifest, which cannot drift from
- * what the build accepts (this class once said a {@code .cpp} source was an error after the build
- * began to take them).
- *
- * <p>A name the manifest system does not recognise is not judged here either: the compiler says so
- * ({@code UMS2004} and its neighbours) through the language server, and a table kept in this plugin is
- * wrong exactly when the toolchain is newer than the plugin. It keeps the ordinary identifier colour.
+ * <p>A value the compiler would refuse -- {@code runtime = "yes"}, a host outside {@code .prismio/} -- and a name it
+ * does not recognise are not judged here: the language server publishes the compiler's own {@code UMS####} diagnostics
+ * for the manifest, which cannot drift from what the build accepts.
  */
 public final class UmsAnnotator implements Annotator {
 
@@ -39,13 +30,10 @@ public final class UmsAnnotator implements Annotator {
       return;
     }
 
-    TextAttributesKey colour = colourFor(context);
-    if (colour != null) {
-      holder.newSilentAnnotation(HighlightSeverity.INFORMATION)
-          .range(element)
-          .textAttributes(colour)
-          .create();
-    }
+    holder.newSilentAnnotation(HighlightSeverity.INFORMATION)
+        .range(element)
+        .textAttributes(colourFor(context))
+        .create();
   }
 
   /**
@@ -83,21 +71,19 @@ public final class UmsAnnotator implements Annotator {
     }
   }
 
+  /**
+   * By where the word stands, not by a list of known words: a manifest newer than the plugin keeps its colours, and
+   * what the compiler refuses is the server's diagnostic to draw.
+   */
   private static TextAttributesKey colourFor(UmsContext context) {
-    // Only recognised names are coloured. An unknown one keeps the ordinary
-    // identifier colour, so the server's error is what draws the eye rather than a
-    // colour implying the plugin understood it.
-    if (!context.isRecognised()) {
-      return null;
-    }
     return switch (context.role) {
-      case BLOCK -> UmsSyntaxHighlighter.BLOCK;
+      case BLOCK -> context.path.isEmpty() ? UmsSyntaxHighlighter.SECTION : UmsSyntaxHighlighter.BLOCK;
       case KEY -> UmsSyntaxHighlighter.KEY;
       case CALL -> UmsSyntaxHighlighter.CALL;
       case ARGS -> UmsSyntaxHighlighter.BOOLEAN;
-      case KEYWORD -> UmsSyntaxHighlighter.BLOCK;
+      case KEYWORD -> UmsSyntaxHighlighter.KEYWORD;
       case DECLARATION, REFERENCE -> UmsSyntaxHighlighter.CONSTANT;
-      case VALUE -> null;
+      case VALUE -> UmsSyntaxHighlighter.ENUM_VALUE;
     };
   }
 }

@@ -21,8 +21,21 @@ import org.jetbrains.annotations.NotNull;
  */
 public final class UmsSyntaxHighlighter extends SyntaxHighlighterBase {
 
+  /** An outer block: `project`, `targets`, `profiles`. */
+  public static final TextAttributesKey SECTION = createTextAttributesKey(
+      "UMS_SECTION", DefaultLanguageHighlighterColors.KEYWORD);
+
+  /** A block inside another: `executable("app") {`, `native`, `debug`. */
   public static final TextAttributesKey BLOCK = createTextAttributesKey(
-      "UMS_BLOCK", DefaultLanguageHighlighterColors.KEYWORD);
+      "UMS_BLOCK", DefaultLanguageHighlighterColors.CLASS_NAME);
+
+  /** The `const` or `enum` that starts a declaration. */
+  public static final TextAttributesKey KEYWORD = createTextAttributesKey(
+      "UMS_KEYWORD", DefaultLanguageHighlighterColors.KEYWORD);
+
+  /** A bare word written as a value: `optimization = performance`, `runtime = none`. */
+  public static final TextAttributesKey ENUM_VALUE = createTextAttributesKey(
+      "UMS_ENUM_VALUE", DefaultLanguageHighlighterColors.STATIC_FIELD);
 
   public static final TextAttributesKey KEY = createTextAttributesKey(
       "UMS_KEY", DefaultLanguageHighlighterColors.INSTANCE_FIELD);

@@ -19,12 +19,14 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Manifest formatting: four spaces per brace level, and the spacing a manifest
- * is conventionally written with.
+ * Manifest formatting without a language server: four spaces per open bracket
+ * level, and the spacing a manifest is conventionally written with. With a server
+ * Reformat Code is {@code prismio fmt}'s.
  *
- * <p>Indentation is counted from braces rather than read from a tree, because
- * the PSI here is a flat token list. The same approach as the Prismio formatter,
- * and for the same reason.
+ * <p>A level is a line that opens a {@code {}}, {@code (} or {@code [} and does not
+ * close it: {@code run([} opens one, not two. A closer that begins its line sits
+ * where the line that opened it does. Counted from the tokens, because the PSI here
+ * is a flat list.
  */
 final class UmsBlock extends AbstractBlock {
 
@@ -67,29 +69,50 @@ final class UmsBlock extends AbstractBlock {
   @Override
   protected List<Block> buildChildren() {
     List<Block> blocks = new ArrayList<>();
-    ASTNode child = myNode.getFirstChildNode();
-    int currentIndent = 0;
-
-    while (child != null) {
-      if (child.getElementType() != TokenType.WHITE_SPACE && child.getTextLength() > 0) {
-        IElementType type = child.getElementType();
-
-        // A closing brace belongs to the level it closes, so the level drops
-        // before the token is added rather than after.
-        if (UmsTypes.RIGHT_BRACE.equals(type)) {
-          currentIndent = Math.max(0, currentIndent - 1);
-        }
-
+    Levels levels = new Levels();
+    for (ASTNode child = myNode.getFirstChildNode(); child != null; child = child.getTreeNext()) {
+      if (child.getElementType() == TokenType.WHITE_SPACE) {
+        levels.skip(child.getText());
+      } else if (child.getTextLength() > 0) {
         blocks.add(new UmsBlock(child, Wrap.createWrap(WrapType.NONE, false), null,
-            settings, currentIndent));
-
-        if (UmsTypes.LEFT_BRACE.equals(type)) {
-          currentIndent++;
-        }
+            settings, levels.read(child.getElementType())));
       }
-      child = child.getTreeNext();
     }
     return blocks;
+  }
+
+  /** The brackets open at a point of the file, each with the line it was opened on. */
+  private static final class Levels {
+    private final List<Integer> open = new ArrayList<>();
+    private int line;
+
+    void skip(CharSequence space) {
+      for (int i = 0; i < space.length(); i++) {
+        if (space.charAt(i) == '\n') {
+          line++;
+        }
+      }
+    }
+
+    /** The level a line beginning with this token is indented to; the token is then taken into account. */
+    int read(IElementType type) {
+      boolean closes = UmsTypes.RIGHT_BRACE.equals(type) || UmsTypes.RIGHT_PAREN.equals(type)
+          || UmsTypes.RIGHT_BRACKET.equals(type);
+      int level = current();
+      if (closes && !open.isEmpty()) {
+        // A closer sits where the line of its opener does, whatever else that line opened.
+        int openedOn = open.remove(open.size() - 1);
+        level = (int) open.stream().filter(at -> at != openedOn).distinct().count();
+      }
+      if (UmsTypes.LEFT_BRACE.equals(type) || UmsTypes.LEFT_PAREN.equals(type) || UmsTypes.LEFT_BRACKET.equals(type)) {
+        open.add(line);
+      }
+      return level;
+    }
+
+    int current() {
+      return (int) open.stream().distinct().count();
+    }
   }
 
   @Override
@@ -111,17 +134,17 @@ final class UmsBlock extends AbstractBlock {
   @Override
   public @NotNull ChildAttributes getChildAttributes(int newChildIndex) {
     List<Block> children = getSubBlocks();
-    int depth = 0;
-    for (int i = 0; i < newChildIndex && i < children.size(); i++) {
-      if (children.get(i) instanceof UmsBlock block) {
-        IElementType type = block.myNode.getElementType();
-        if (UmsTypes.LEFT_BRACE.equals(type)) {
-          depth++;
-        } else if (UmsTypes.RIGHT_BRACE.equals(type)) {
-          depth = Math.max(0, depth - 1);
-        }
+    Levels levels = new Levels();
+    ASTNode child = myNode.getFirstChildNode();
+    for (int i = 0; child != null && i < newChildIndex && i < children.size(); child = child.getTreeNext()) {
+      if (child.getElementType() == TokenType.WHITE_SPACE) {
+        levels.skip(child.getText());
+      } else if (child.getTextLength() > 0) {
+        levels.read(child.getElementType());
+        i++;
       }
     }
+    int depth = levels.current();
     return new ChildAttributes(
         depth > 0 ? Indent.getSpaceIndent(depth * INDENT_SIZE) : Indent.getNoneIndent(), null);
   }

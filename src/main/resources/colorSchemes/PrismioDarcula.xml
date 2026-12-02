@@ -10,4 +10,36 @@
             <option name="FOREGROUND" value="C6B86A"/>
         </value>
     </option>
+    <option name="UMS_SECTION">
+        <value>
+            <option name="FOREGROUND" value="6CB6FF"/>
+            <option name="FONT_TYPE" value="1"/>
+        </value>
+    </option>
+    <option name="UMS_BLOCK">
+        <value>
+            <option name="FOREGROUND" value="4EC9B0"/>
+        </value>
+    </option>
+    <option name="UMS_CALL">
+        <value>
+            <option name="FOREGROUND" value="E2C275"/>
+        </value>
+    </option>
+    <option name="UMS_KEY">
+        <value>
+            <option name="FOREGROUND" value="C99BE0"/>
+        </value>
+    </option>
+    <option name="UMS_ENUM_VALUE">
+        <value>
+            <option name="FOREGROUND" value="EC9BB4"/>
+            <option name="FONT_TYPE" value="2"/>
+        </value>
+    </option>
+    <option name="UMS_BOOLEAN">
+        <value>
+            <option name="FOREGROUND" value="F0A070"/>
+        </value>
+    </option>
 </list>

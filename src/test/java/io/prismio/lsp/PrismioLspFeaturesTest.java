@@ -38,6 +38,13 @@ public class PrismioLspFeaturesTest extends PrismioPlatformTestCase {
             .shouldFormatThisFileExclusivelyByServer(file.getVirtualFile(), true, false));
   }
 
+  /** The plugin's own manifest indenter answered Reformat Code in {@code build.ums}, over {@code prismio fmt}. */
+  public void testReformatCodeIsTheServersForAManifestToo() {
+    PsiFile file = myFixture.configureByText("build.ums", "project {\n    name = \"x\"\n}\n");
+    LspFormattingSupport formatting = (LspFormattingSupport) PrismioLspFeatures.customization().getFormattingCustomizer();
+    assertTrue(formatting.shouldFormatThisFileExclusivelyByServer(file.getVirtualFile(), true, false));
+  }
+
   public void testSemanticTokensAreAskedForAPrismioFileAndColouredByThePluginsKeys() {
     PsiFile file = myFixture.configureByText(PrismioFileType.INSTANCE, "fn main() -> Int { return 0 }\n");
     LspCustomization customization = PrismioLspFeatures.customization();

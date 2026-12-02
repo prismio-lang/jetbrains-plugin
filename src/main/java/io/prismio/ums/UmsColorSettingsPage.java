@@ -14,7 +14,10 @@ import org.jetbrains.annotations.Nullable;
 public final class UmsColorSettingsPage implements ColorSettingsPage {
 
   private static final AttributesDescriptor[] DESCRIPTORS = {
-      new AttributesDescriptor("Block name", UmsSyntaxHighlighter.BLOCK),
+      new AttributesDescriptor("Section name", UmsSyntaxHighlighter.SECTION),
+      new AttributesDescriptor("Nested block name", UmsSyntaxHighlighter.BLOCK),
+      new AttributesDescriptor("Keyword", UmsSyntaxHighlighter.KEYWORD),
+      new AttributesDescriptor("Bare value", UmsSyntaxHighlighter.ENUM_VALUE),
       new AttributesDescriptor("Property key", UmsSyntaxHighlighter.KEY),
       new AttributesDescriptor("Declaration call", UmsSyntaxHighlighter.CALL),
       new AttributesDescriptor("Identifier", UmsSyntaxHighlighter.IDENTIFIER),
@@ -47,47 +50,54 @@ public final class UmsColorSettingsPage implements ColorSettingsPage {
   @Override
   public @NotNull String getDemoText() {
     return """
-        // A manifest, with every block this plugin knows.
+        // A manifest, with each kind of word in it.
         # `#` starts a comment too.
 
-        toolchain {
+        <section>toolchain</section> {
             <key>host</key> = ".prismio/build/debug/prismio"
         }
 
         <keyword>const</keyword> <constant>MAJOR</constant> = 0
         <keyword>const</keyword> <constant>VERSION</constant> = "<interp>${MAJOR}</interp>.1.0"
-        <keyword>enum</keyword> <constant>Channel</constant> { STABLE = "stable", BETA }
+        <keyword>enum</keyword> <constant>Channel</constant> { <value>STABLE</value> = "stable", <value>BETA</value> }
 
-        project {
+        <section>project</section> {
             <key>name</key> = "app-<interp>${Channel.BETA}</interp>"
             <key>version</key> = <constant>VERSION</constant>
-            <key>prismio</key> = "0.2.0"
+            <key>prismio</key> = "0.3.0"
             <key>description</key> = "costs <escape>$$</escape>5"
             <key>authors</key> = ["Ada Lovelace"]
         }
 
-        targets {
-            <call>executable</call>("app") {
+        <section>profiles</section> {
+            <block>debug</block> {
+                <key>optimization</key> = <value>performance</value>
+                <key>debugInfo</key> = false
+            }
+        }
+
+        <section>targets</section> {
+            <block>executable</block>("app") {
                 <key>entry</key> = "src/main.psm"
-                native {
+                <block>native</block> {
                     <call>source</call>("c/codec.c")
                     <call>include</call>("c/include")
                 }
-                link {
+                <block>link</block> {
                     <call>library</call>("sqlite3")
                 }
             }
         }
 
-        commands {
-            <call>command</call>("dist") {
+        <section>commands</section> {
+            <block>command</block>("dist") {
                 <key>description</key> = "Package a release archive"
                 <call>build</call>("app")
                 <call>run</call>("tools/package.py", "--out", "dist", <boolean>args</boolean>)
             }
         }
 
-        dependencies {
+        <section>dependencies</section> {
             <call>implementation</call>("json", "1.2.0", "../json")
         }
         """;
@@ -96,10 +106,13 @@ public final class UmsColorSettingsPage implements ColorSettingsPage {
   @Override
   public @Nullable Map<String, TextAttributesKey> getAdditionalHighlightingTagToDescriptorMap() {
     return Map.of(
+        "section", UmsSyntaxHighlighter.SECTION,
+        "block", UmsSyntaxHighlighter.BLOCK,
+        "value", UmsSyntaxHighlighter.ENUM_VALUE,
         "key", UmsSyntaxHighlighter.KEY,
         "call", UmsSyntaxHighlighter.CALL,
         "boolean", UmsSyntaxHighlighter.BOOLEAN,
-        "keyword", UmsSyntaxHighlighter.BLOCK,
+        "keyword", UmsSyntaxHighlighter.KEYWORD,
         "constant", UmsSyntaxHighlighter.CONSTANT,
         "interp", UmsSyntaxHighlighter.INTERPOLATION,
         "escape", UmsSyntaxHighlighter.ESCAPE);

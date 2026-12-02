@@ -62,11 +62,18 @@
     <change-notes><![CDATA[
         <h3>0.3.0</h3>
         <ul>
+            <li>Completion after <code>.</code> offers what the value's type declares, not every library function that
+                happens to take it first; <code>@</code> lists the tags that fit there (both need a toolchain built from
+                the same change)</li>
+            <li><code>build.ums</code> has its own colours, with outer sections in blue and bare values such as
+                <code>performance</code> coloured</li>
+            <li>Fixed: Reformat Code in <code>build.ums</code> pulled lines inside <code>[</code> and <code>(</code> back to
+                the block's edge</li>
             <li>With a 0.3.0 toolchain: a named argument's label (<code>area(height: 3)</code>) is coloured as the parameter it names, shows it on hover and
                 finds it with Go to Declaration, Find Usages and Rename; a name known to hold a value
                 (<code>if x != none { x }</code>) shows the value's type</li>
-            <li>Reformat Code in <code>build.ums</code> uses the manifest formatter; completion knows profiles, <code>build</code> and the bare
-                <code>runtime = none</code> words</li>
+            <li>Completion in <code>build.ums</code> knows profiles, <code>build</code> and the bare <code>runtime = none</code>
+                words</li>
             <li>Tags (<code>@derive</code>, <code>@test</code>) have their own colour</li>
             <li>New live templates: <code>derive</code>, <code>ifsome</code>, <code>matcho</code> and <code>named</code></li>
             <li>With a 0.3.0 toolchain: hover shows a parameter's default, and go to declaration works on
