@@ -43,6 +43,8 @@ Code are the server's, and need a toolchain that ships 0.3.0.
 
 ### Fixed
 
+- No live template was ever offered: the plugin descriptor registered neither the template file nor its context. The
+  templates now load, and none applies in the name after a `.` or `@`, or on an `import` line.
 - Reformat Code in `build.ums` used the plugin's own indenter, which pulled the lines inside `[` and `(` back to the
   block's edge (`authors = [`, `run(`). It is `prismio fmt` now, and the indenter used without a server counts every
   bracket.

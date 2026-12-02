@@ -76,7 +76,8 @@
             <li>Completion in <code>build.ums</code> knows profiles, <code>build</code> and the bare <code>runtime = none</code>
                 words</li>
             <li>Tags (<code>@derive</code>, <code>@test</code>) have their own colour</li>
-            <li>New live templates: <code>derive</code>, <code>ifsome</code>, <code>matcho</code> and <code>named</code></li>
+            <li>Fixed: the live templates were never loaded by the IDE. They are now, with <code>derive</code>,
+                <code>ifsome</code>, <code>matcho</code> and <code>named</code> new, and none is offered after a <code>.</code> or <code>@</code>, or on an <code>import</code> line</li>
             <li>With a 0.3.0 toolchain: hover shows a parameter's default, and go to declaration works on
                 <code>import std.io</code> and on a nested struct's type (<code>Window.size</code>)</li>
             <li>Fixed: <code>t.0.1</code> was coloured as a float; formatting without the server over-indented a closure
@@ -204,6 +205,10 @@
         <!-- Enter Handler for Indentation -->
         <enterHandlerDelegate
                 implementation="io.prismio.handler.PrismioEnterHandler"/>
+
+        <!-- Live Templates -->
+        <liveTemplateContext contextId="PRISMIO" implementation="io.prismio.template.PrismioTemplateContext"/>
+        <defaultLiveTemplates file="/liveTemplates/Prismio.xml"/>
 
         <!-- File Templates -->
         <internalFileTemplate name="PrismioFile"/>
