@@ -3,7 +3,9 @@
 What changes in the Prismio plugin for JetBrains IDEs. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.3.0] - 2026-12-02
+
+For the compiler's 0.3.0; the version follows it. The plugin still works with a 0.2.0 toolchain, and the answers below need 0.3.0.
 
 With a 0.3.0 toolchain the server colours a named argument's label (`area(height: 3)`) as the parameter it names, shows that
 parameter on hover and finds it with Go to Declaration, Find Usages and Rename; a read of a name known to hold a value

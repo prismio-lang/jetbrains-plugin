@@ -60,6 +60,15 @@
     ]]></description>
 
     <change-notes><![CDATA[
+        <h3>0.3.0</h3>
+        <ul>
+            <li>With a 0.3.0 toolchain: a named argument's label (<code>area(height: 3)</code>) is coloured as the parameter it names, shows it on hover and
+                finds it with Go to Declaration, Find Usages and Rename; a name known to hold a value
+                (<code>if x != none { x }</code>) shows the value's type</li>
+            <li>Reformat Code in <code>build.ums</code> uses the manifest formatter; completion knows profiles, <code>build</code> and the bare
+                <code>runtime = none</code> words</li>
+            <li>The name after <code>@</code> (<code>@derive</code>) keeps the lexer's colour: the server does not index tags yet</li>
+        </ul>
         <h3>0.2.0</h3>
         <ul>
             <li>Errors, completion, hover, parameter and type hints, go to declaration (also into the standard library),

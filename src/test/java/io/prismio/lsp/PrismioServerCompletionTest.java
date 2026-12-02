@@ -403,19 +403,19 @@ public class PrismioServerCompletionTest extends BasePlatformTestCase {
 
   public void testImportListsTheToolchainModules() {
     List<String> after = completeAt("import <caret>\n");
-    assertContainsElements(after, "std", "std.io", "std.string", "std.vec");
+    assertContainsElements(after, "std", "std.io", "std.json", "std.math");
 
     List<String> leaves = completeAt("import std.<caret>\n");
-    assertContainsElements(leaves, "io", "string", "vec", "option", "math", "process");
+    assertContainsElements(leaves, "io", "json", "math", "process");
     assertDoesntContain(leaves, "list");
 
-    assertContainsElements(completeAt("import {<caret>} from std\n"), "io", "string");
-    assertContainsElements(completeAt("import std.string.<caret>\n"), "join", "StringBuilder");
+    assertContainsElements(completeAt("import {<caret>} from std\n"), "io", "json");
+    assertContainsElements(completeAt("import std.json.<caret>\n"), "JsonWriter");
   }
 
   /** `from std import {...}` is the same group with the directory first. */
   public void testFromImportGroupListsTheModulesOfItsDirectory() {
-    assertContainsElements(completeAt("from std import {<caret>}\n"), "io", "string");
+    assertContainsElements(completeAt("from std import {<caret>}\n"), "io", "json");
     myFixture.addFileToProject("project/ums_cli.psm", "fn run() {}\n");
     myFixture.addFileToProject("project/host.psm", "fn run() {}\n");
     List<String> names = completeAt("from project import {ums_cli, <caret>}\n");
@@ -432,7 +432,7 @@ public class PrismioServerCompletionTest extends BasePlatformTestCase {
     assertDoesntContain(names, "deep");
     // the directory can be written after the caret, or still be missing
     assertContainsElements(completeAt("import {<caret>} from project\n"), "host", "ums_cli");
-    assertContainsElements(completeAt("import {<caret>}\n"), "io", "string");
+    assertContainsElements(completeAt("import {<caret>}\n"), "io", "json");
   }
 
   public void testClosedImportGroupOffersFrom() {

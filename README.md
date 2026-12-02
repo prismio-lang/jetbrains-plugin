@@ -7,7 +7,7 @@
 **JetBrains IDE support for the [Prismio](https://prismio.org) programming language.**
 
 [![JetBrains Plugin](https://img.shields.io/badge/JetBrains-Plugin-orange?logo=jetbrains&logoColor=white)](https://plugins.jetbrains.com/)
-[![Version](https://img.shields.io/badge/version-0.2.0-blue)](https://github.com/prismio-lang/jetbrains-plugin/releases)
+[![Version](https://img.shields.io/badge/version-0.3.0-blue)](https://github.com/prismio-lang/jetbrains-plugin/releases)
 [![License](https://img.shields.io/badge/license-Apache%202.0-green)](LICENSE)
 [![IntelliJ](https://img.shields.io/badge/IntelliJ%20IDEA-2026.2%2B-blueviolet?logo=intellij-idea)](https://www.jetbrains.com/idea/)
 
@@ -85,7 +85,7 @@ the plugin then keeps the lexer's highlighting, folding, typing and running.
 
 ## Compatibility
 
-Any JetBrains IDE from 2026.2 on, with a Prismio toolchain from 0.2.0 (one that ships
+Any JetBrains IDE from 2026.2 on, with a Prismio toolchain from 0.2.0 (0.3.0 for the 0.3 language; one that ships
 `prismio-lsp`). The plugin depends only on the shared platform, plus the spellchecker and
 debugger modules every IDE ships; the language server needs the platform's LSP client,
 which every 2026.2 IDE has. It is used by hand in IntelliJ IDEA and CLion, and passes

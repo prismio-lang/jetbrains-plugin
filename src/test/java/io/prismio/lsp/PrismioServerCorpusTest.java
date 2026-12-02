@@ -32,6 +32,8 @@ public class PrismioServerCorpusTest extends TestCase {
   private static final List<String> SKIPPED_DIRS = List.of(
       "third_party", "build", ".prismio", "graphify-out", "node_modules", ".git", "evidence", "scratch", "sandbox",
       "freestanding",
+      // `tests/sealed` is the fixture of a refusal: importing a sealed module is an error there on purpose.
+      "sealed",
       // `.claude/worktrees` holds whole copies of the checkout made by editor sessions: two thirds of the files
       // this test checked on one machine (1,172 of 1,774), each checked again as though it were new, and a file in a
       // copy costs a whole-program check (1.5 s) where the same file in the checkout costs 0.17 s. `dist` is a
