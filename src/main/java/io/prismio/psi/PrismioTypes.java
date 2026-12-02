@@ -81,9 +81,11 @@ public interface PrismioTypes {
 
   /**
    * `@`, the loop-label mark: `outer@ for ...` names a loop and `break@outer`
-   * leaves it. A separator in `src/common/text.psm`; nothing else uses `@`.
+   * leaves it. A separator in `src/common/text.psm`.
    */
   IElementType AT = new PrismioTokenType("AT");
+  /** `@derive`, `@test`, `@deprecated`: a tag, its `@` and name together. */
+  IElementType TAG = new PrismioTokenType("TAG");
   IElementType SHIFT_OP = new PrismioTokenType("SHIFT_OP");
   IElementType NEGATION = new PrismioTokenType("NEGATION");
 

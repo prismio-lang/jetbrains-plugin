@@ -32,6 +32,7 @@ public final class PrismioColorSettingsPage implements ColorSettingsPage {
       new AttributesDescriptor("Literals//Character", PrismioSyntaxHighlighter.CHARACTER),
 
       // Identifiers
+      new AttributesDescriptor("Identifiers//Tag", PrismioSyntaxHighlighter.TAG),
       new AttributesDescriptor("Identifiers//Identifier", PrismioSyntaxHighlighter.IDENTIFIER),
       new AttributesDescriptor(
           "Identifiers//Function Declaration", PrismioSyntaxHighlighter.FUNCTION_DECLARATION),
@@ -96,6 +97,9 @@ public final class PrismioColorSettingsPage implements ColorSettingsPage {
 
             // The FFI contract names are contextual keywords, not reserved words.
             extern fn read_file(path: String borrow) -> String produce(free)
+
+            @derive(Eq)
+            struct <structName>Id</structName> { <field>value</field>: Int }
 
             struct <structName>Point</structName> {
                 <field>x</field>: Int,

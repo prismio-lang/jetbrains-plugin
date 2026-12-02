@@ -5,7 +5,7 @@ import com.intellij.execution.RunnerAndConfigurationSettings;
 import com.intellij.execution.lineMarker.RunLineMarkerContributor;
 import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiFile;
-import com.intellij.testFramework.fixtures.BasePlatformTestCase;
+import io.prismio.PrismioPlatformTestCase;
 import io.prismio.ums.UmsManifest;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -14,7 +14,7 @@ import java.util.Map;
 import java.util.TreeMap;
 
 /** The run widget made from build.ums: what it lists, and that it follows the manifest. */
-public class UmsRunConfigurationsTest extends BasePlatformTestCase {
+public class UmsRunConfigurationsTest extends PrismioPlatformTestCase {
 
   private static final String MANIFEST = """
       project {

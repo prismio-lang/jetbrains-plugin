@@ -2,9 +2,9 @@ package io.prismio.documentation;
 
 import com.intellij.ide.util.PropertiesComponent;
 import com.intellij.openapi.editor.ex.EditorSettingsExternalizable;
-import com.intellij.testFramework.fixtures.BasePlatformTestCase;
+import io.prismio.PrismioPlatformTestCase;
 
-public class PrismioDocRenderDefaultTest extends BasePlatformTestCase {
+public class PrismioDocRenderDefaultTest extends PrismioPlatformTestCase {
 
   private boolean before;
   private boolean applied;

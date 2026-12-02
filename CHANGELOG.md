@@ -9,13 +9,28 @@ For the compiler's 0.3.0; the version follows it. The plugin still works with a 
 
 With a 0.3.0 toolchain the server colours a named argument's label (`area(height: 3)`) as the parameter it names, shows that
 parameter on hover and finds it with Go to Declaration, Find Usages and Rename; a read of a name known to hold a value
-(`if x != none { x }`) shows the value's type, not the optional. Not yet: the name after `@` (`@derive`) keeps the lexer's
-colour for `@`; the server does not index tags.
+(`if x != none { x }`) shows the value's type, not the optional.
 
 Nothing else changes in the plugin for the compiler's 0.3.0 syntax (nested structs, destructuring `let`, tuples, `if` and `match`
 as values, `?`, and `match` without parentheses or braces): it is made of tokens the lexer already has, and the lexer test now
 reads each (`..` in a pattern, `?`, `=>` ending an arm, `struct` as a field's type). Outline, hover, completion and Reformat
 Code are the server's, and need a toolchain that ships 0.3.0.
+
+### Added
+
+- A tag (`@derive(Eq)`, `@test`: the `@` and its name) has its own colour, **Identifiers | Tag** on the colour scheme page.
+  The server does not index tags, so the colour is the lexer's. A loop label's `@` (`outer@`, `break@outer`) is unchanged.
+- Live templates `derive` (a struct with derived traits), `ifsome` (`if (maybe != none) { }`), `matcho` (a `match` on an
+  optional) and `named` (a call with a named argument). Each expansion is compiled by the tests.
+- With a 0.3.0 toolchain built from the same change: hover on a parameter with a default shows it (`height: Int = 2`), go to
+  declaration on a nested struct written as a type (`Window.size`) reaches it, and go to declaration on `import std.io`
+  offers the package's files (it answered nothing).
+
+### Fixed
+
+- A number after a member's `.` is a tuple index: `t.0.1` was coloured, and read, as the float `0.1`.
+- Reformat Code without a language server indented a closure that opens its block (`{` then `|x| x + 1` on its own line)
+  one level too deep.
 
 ## [0.2.0] - 2026-11-10
 

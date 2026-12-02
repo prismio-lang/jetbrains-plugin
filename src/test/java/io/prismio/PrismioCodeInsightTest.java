@@ -7,14 +7,13 @@ import com.intellij.openapi.command.WriteCommandAction;
 import com.intellij.platform.backend.documentation.InlineDocumentation;
 import com.intellij.psi.TokenType;
 import com.intellij.psi.codeStyle.CodeStyleManager;
-import com.intellij.testFramework.fixtures.BasePlatformTestCase;
 import io.prismio.debugger.PrismioLineBreakpointType;
 import io.prismio.documentation.PrismioInlineDocumentationProvider;
 import io.prismio.folding.PrismioFoldingBuilder;
 import io.prismio.lexer.PrismioLexer;
 import java.util.Collection;
 
-public class PrismioCodeInsightTest extends BasePlatformTestCase {
+public class PrismioCodeInsightTest extends PrismioPlatformTestCase {
   public void testLineCommentRoundTrip() {
     myFixture.configureByText(PrismioFileType.INSTANCE, "<caret>let value: Int = 1");
     CommentByLineCommentAction action = new CommentByLineCommentAction();

@@ -1,5 +1,7 @@
 package io.prismio.lsp;
 
+import com.intellij.openapi.command.WriteCommandAction;
+import com.intellij.openapi.editor.Document;
 import com.intellij.openapi.editor.colors.EditorColorsManager;
 import com.intellij.openapi.editor.colors.TextAttributesKey;
 import com.intellij.openapi.editor.impl.DocumentMarkupModel;
@@ -15,6 +17,7 @@ import io.prismio.toolchain.PrismioProjectSettings;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The colour of a name in a running editor, with the server attached: the IDE's own markup, not the server's answer.
@@ -95,8 +98,25 @@ public class PrismioSemanticHighlightingTest extends BasePlatformTestCase {
     myFixture.configureByText(PrismioFileType.INSTANCE, SOURCE);
 
     int items = SOURCE.indexOf("items");
+    // The colours arrive from the server in their own time, and not all in one pass of the highlighter: wait for every
+    // name asserted below, not for the first of them.
+    Map<String, Integer> awaited = Map.of("items", items, "grow", SOURCE.indexOf("grow(k"), "Point", SOURCE.indexOf("Point {"),
+        "Dir", SOURCE.indexOf("Dir.North"), "North", SOURCE.indexOf("North\n"), "push", SOURCE.indexOf("push"),
+        "LIMIT", SOURCE.indexOf("LIMIT"));
     long deadline = System.currentTimeMillis() + 90_000;
-    while (keyed(items, items + 5).isEmpty() && System.currentTimeMillis() < deadline) {
+    // In about one run in eight the platform's client opens the document, reads its diagnostics and never asks for the
+    // tokens (seen in the recorded protocol traffic). A change to the document makes it ask again, so one is made when
+    // nothing has arrived for a while: at the end of the text, where it moves none of the names.
+    long nudge = System.currentTimeMillis() + 5_000;
+    while (!awaited.entrySet().stream().allMatch(e -> keyed(e.getValue(), e.getValue() + e.getKey().length()).size() == 1)
+        && System.currentTimeMillis() < deadline) {
+      if (System.currentTimeMillis() > nudge) {
+        WriteCommandAction.runWriteCommandAction(getProject(), () -> {
+          Document document = myFixture.getEditor().getDocument();
+          document.insertString(document.getTextLength(), "\n");
+        });
+        nudge = System.currentTimeMillis() + 5_000;
+      }
       myFixture.doHighlighting();
       PlatformTestUtil.dispatchAllEventsInIdeEventQueue();
       Thread.sleep(250);

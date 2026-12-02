@@ -1,7 +1,6 @@
 package io.prismio;
 
 import com.intellij.psi.PsiFile;
-import com.intellij.testFramework.fixtures.BasePlatformTestCase;
 import io.prismio.ums.UmsContext;
 import io.prismio.ums.UmsFileType;
 import io.prismio.ums.UmsWords;
@@ -14,7 +13,7 @@ import java.util.List;
  * inside {@code link} — the same word, one nesting level apart, and the only
  * thing that tells them apart is the enclosing block path.
  */
-public class UmsContextTest extends BasePlatformTestCase {
+public class UmsContextTest extends PrismioPlatformTestCase {
 
   private static final String MANIFEST = """
       toolchain {

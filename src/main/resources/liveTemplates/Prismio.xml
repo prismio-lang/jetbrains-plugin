@@ -209,4 +209,54 @@
             <option name="PRISMIO" value="true" />
         </context>
     </template>
+
+    <!-- Derived struct -->
+    <template name="derive" value="@derive($TRAITS$)&#10;struct $NAME$ {&#10;    $FIELD$: $TYPE$,&#10;    $END$&#10;}"
+              description="Create a struct with derived traits"
+              toReformat="true"
+              toShortenFQNames="true">
+        <variable name="TRAITS" expression="" defaultValue="&quot;Eq&quot;" alwaysStopAt="true" />
+        <variable name="NAME" expression="" defaultValue="&quot;Name&quot;" alwaysStopAt="true" />
+        <variable name="FIELD" expression="" defaultValue="&quot;field&quot;" alwaysStopAt="true" />
+        <variable name="TYPE" expression="" defaultValue="&quot;Int&quot;" alwaysStopAt="true" />
+        <context>
+            <option name="PRISMIO" value="true" />
+        </context>
+    </template>
+
+    <!-- Narrowing -->
+    <template name="ifsome" value="if ($OPTIONAL$ != none) {&#10;    $END$&#10;}"
+              description="Narrow an optional to its value"
+              toReformat="true"
+              toShortenFQNames="true">
+        <variable name="OPTIONAL" expression="" defaultValue="&quot;maybe&quot;" alwaysStopAt="true" />
+        <context>
+            <option name="PRISMIO" value="true" />
+        </context>
+    </template>
+
+    <!-- Match on an optional -->
+    <template name="matcho" value="match $OPTIONAL$ {&#10;    none =&gt; { $END$ }&#10;    $BOUND$ =&gt; { }&#10;}"
+              description="Match an optional: none, or its value"
+              toReformat="true"
+              toShortenFQNames="true">
+        <variable name="OPTIONAL" expression="" defaultValue="&quot;maybe&quot;" alwaysStopAt="true" />
+        <variable name="BOUND" expression="" defaultValue="&quot;v&quot;" alwaysStopAt="true" />
+        <context>
+            <option name="PRISMIO" value="true" />
+        </context>
+    </template>
+
+    <!-- Named argument -->
+    <template name="named" value="$FUNCTION$($PARAM$: $ARG$)$END$"
+              description="Call with a named argument"
+              toReformat="true"
+              toShortenFQNames="true">
+        <variable name="FUNCTION" expression="" defaultValue="&quot;area&quot;" alwaysStopAt="true" />
+        <variable name="PARAM" expression="" defaultValue="&quot;height&quot;" alwaysStopAt="true" />
+        <variable name="ARG" expression="" defaultValue="&quot;3&quot;" alwaysStopAt="true" />
+        <context>
+            <option name="PRISMIO" value="true" />
+        </context>
+    </template>
 </templateSet>

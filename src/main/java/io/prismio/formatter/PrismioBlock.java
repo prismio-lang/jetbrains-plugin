@@ -217,7 +217,9 @@ final class PrismioBlock extends AbstractBlock {
               && (CONTINUING.contains(previous)
               || (previous == PrismioTypes.KEYWORD && (previousText.equals("and") || previousText.equals("or"))));
           // A line that opens with an operator continues the one before: `+ b`, `.next()`, `or c`.
-          boolean leadingOperator = !isNegativePattern(child) && (type == PrismioTypes.DOT || OPERATORS.contains(type)
+          // An operator right after `{` is not binary: a closure (`|x| x + 1`) that opens its block.
+          boolean leadingOperator = !isNegativePattern(child) && (type == PrismioTypes.DOT
+              || (OPERATORS.contains(type) && previous != PrismioTypes.LBRACE)
               || (type == PrismioTypes.KEYWORD && (child.getText().equals("and") || child.getText().equals("or"))));
           if (insideBrackets || midExpression || leadingOperator) {
             spaces = Math.max(existing, closing ? spaces : spaces + 4);

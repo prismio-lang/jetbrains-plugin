@@ -3,7 +3,7 @@ package io.prismio.lsp;
 import com.intellij.openapi.command.WriteCommandAction;
 import com.intellij.psi.PsiFile;
 import com.intellij.psi.codeStyle.CodeStyleManager;
-import com.intellij.testFramework.fixtures.BasePlatformTestCase;
+import io.prismio.PrismioPlatformTestCase;
 import io.prismio.PrismioFileType;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -20,7 +20,7 @@ import java.util.stream.Stream;
  * plugin's formatter, which has nothing to change in text that is already formatted. Every file it does change is a
  * disagreement, and a change of the token stream is a corruption.
  */
-public class PrismioFormatterDifferentialTest extends BasePlatformTestCase {
+public class PrismioFormatterDifferentialTest extends PrismioPlatformTestCase {
 
   public void testThePluginLeavesWhatTheCompilerFormattedAlone() throws Exception {
     String checkout = System.getProperty("prismio.checkout");
@@ -71,8 +71,9 @@ public class PrismioFormatterDifferentialTest extends BasePlatformTestCase {
     System.out.println("FORMATTER: compared " + compared + ", the plugin changed " + changed.size() + ", of those corrupted "
         + corrupted.size());
     assertTrue("compared files (" + compared + ")", compared > 50);
-    assertTrue(changed.size() + " files the compiler formatted are changed by the plugin, " + corrupted.size() + " corrupted: "
-        + corrupted.subList(0, Math.min(10, corrupted.size())), changed.isEmpty() && corrupted.isEmpty());
+    assertTrue(changed.size() + " files the compiler formatted are changed by the plugin: " + changed.subList(0, Math.min(10, changed.size()))
+        + ", " + corrupted.size() + " corrupted: " + corrupted.subList(0, Math.min(10, corrupted.size()))
+        + " (each before and after is under build/differential)", changed.isEmpty() && corrupted.isEmpty());
   }
 
   private static String tokens(String source) {

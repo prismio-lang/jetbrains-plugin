@@ -6,7 +6,7 @@ import com.intellij.platform.lsp.api.customization.LspFormattingSupport;
 import com.intellij.platform.lsp.api.customization.LspRenameSupport;
 import com.intellij.platform.lsp.api.customization.LspSemanticTokensSupport;
 import com.intellij.psi.PsiFile;
-import com.intellij.testFramework.fixtures.BasePlatformTestCase;
+import io.prismio.PrismioPlatformTestCase;
 import io.prismio.PrismioFileType;
 import io.prismio.highlighter.PrismioSyntaxHighlighter;
 import java.util.List;
@@ -18,7 +18,7 @@ import java.util.List;
  * IDE has no formatter for, and nothing else. Rename was greyed out in {@code runIde} until the plugin said "a Prismio
  * file" for each, and Reformat Code would have used the plugin's indenter instead of {@code prismio fmt}.
  */
-public class PrismioLspFeaturesTest extends BasePlatformTestCase {
+public class PrismioLspFeaturesTest extends PrismioPlatformTestCase {
 
   public void testRenameHighlightsAndFormattingAreOnForAPrismioFile() {
     PsiFile file = myFixture.configureByText(PrismioFileType.INSTANCE, "fn main() -> Int { return 0 }\n");

@@ -135,6 +135,15 @@ public final class PrismioLexer extends LexerBase {
       tokenEnd = tokenStart + 2;
       return PrismioTypes.ARITHMETIC_OP;
     }
+    // `@derive`, `@test`: a tag's `@` and name are one token, coloured as one. A loop label hugs the word on its
+    // left instead (`outer@ for`, `break@outer`), and its `@` stays a separator.
+    if (c == '@' && startsTag()) {
+      tokenEnd = tokenStart + 1;
+      while (tokenEnd < bufferEnd && isUnicodeIdentifierContinue(Character.codePointAt(buffer, tokenEnd))) {
+        tokenEnd += Character.charCount(Character.codePointAt(buffer, tokenEnd));
+      }
+      return PrismioTypes.TAG;
+    }
     IElementType separator = separator(c);
     if (separator != null) {
       tokenEnd = tokenStart + 1;
@@ -143,6 +152,13 @@ public final class PrismioLexer extends LexerBase {
 
     tokenEnd = tokenStart + 1;
     return TokenType.BAD_CHARACTER;
+  }
+
+  private boolean startsTag() {
+    if (tokenStart + 1 >= bufferEnd || !identifierStartsAt(tokenStart + 1)) {
+      return false;
+    }
+    return tokenStart == 0 || !isUnicodeIdentifierContinue(Character.codePointBefore(buffer, tokenStart));
   }
 
   private IElementType lineComment() {
@@ -361,6 +377,12 @@ public final class PrismioLexer extends LexerBase {
     }
 
     tokenEnd = digitRun(tokenStart, 10);
+
+    // `t.0.1`: a number right after a member's `.` is a tuple index, and what follows it is another `.`, not a
+    // fraction. After a range (`0..0.5`) a float is a float.
+    if (tokenStart > 0 && buffer.charAt(tokenStart - 1) == '.' && !(tokenStart > 1 && buffer.charAt(tokenStart - 2) == '.')) {
+      return PrismioTypes.INTEGER;
+    }
 
     boolean isFloat = false;
     // A '.' continues the number only when a digit follows, which is what keeps

@@ -22,7 +22,7 @@ public class PrismioLiveTemplatesTest extends TestCase {
   private static final Pattern PLACEHOLDER = Pattern.compile("\\$([A-Z0-9_]+)\\$");
 
   /** A template whose text is a declaration is checked as a file; any other is a statement and goes inside main. */
-  private static final Pattern DECLARATION = Pattern.compile("^(fn|struct|enum|codeset|impl|extern)\\b.*", Pattern.DOTALL);
+  private static final Pattern DECLARATION = Pattern.compile("^(fn|struct|enum|codeset|impl|extern|@derive)\\b.*", Pattern.DOTALL);
 
   /** Valid text for every placeholder, by name. A template may override one below. */
   private static final Map<String, String> VALUES = Map.ofEntries(
@@ -32,9 +32,12 @@ public class PrismioLiveTemplatesTest extends TestCase {
       Map.entry("METHOD", "method"), Map.entry("CONDITION", "true"), Map.entry("THEN", ""),
       Map.entry("VAR", "i"), Map.entry("ITER", "collection"), Map.entry("FROM", "0"), Map.entry("TO", "3"),
       Map.entry("VALUE", "0"), Map.entry("TEXT", "\"hello\""), Map.entry("PATTERN", "0"),
-      Map.entry("RESULT", "println(\"a\")"), Map.entry("DEFAULT", "println(\"b\")"));
+      Map.entry("RESULT", "println(\"a\")"), Map.entry("DEFAULT", "println(\"b\")"), Map.entry("TRAITS", "Eq"),
+      Map.entry("OPTIONAL", "maybe"), Map.entry("BOUND", "v"), Map.entry("FUNCTION", "area"), Map.entry("PARAM", "height"),
+      Map.entry("ARG", "3"));
 
   private static final Map<String, Map<String, String>> OVERRIDES = Map.of(
+      "derive", Map.of("NAME", "Shape"),
       "struct", Map.of("NAME", "Shape", "TYPE", "Int"),
       "enum", Map.of("NAME", "Shape"),
       "codeset", Map.of("NAME", "Shape", "TYPE", "U16"),
@@ -45,7 +48,8 @@ public class PrismioLiveTemplatesTest extends TestCase {
   private static final Map<String, String> AT_CURSOR = Map.of("fn", "return 0");
 
   /** Declarations a template's text refers to, put before it. */
-  private static final Map<String, String> PRELUDE = Map.of("impl", "struct Holder { n: Int }\n\n");
+  private static final Map<String, String> PRELUDE = Map.of("impl", "struct Holder { n: Int }\n\n",
+      "named", "fn area(height: Int) -> Int { return height }\n\n");
 
   private static Map<String, String> templates() throws Exception {
     try (InputStream in = PrismioLiveTemplatesTest.class.getResourceAsStream("/liveTemplates/Prismio.xml")) {
@@ -98,8 +102,8 @@ public class PrismioLiveTemplatesTest extends TestCase {
       if (DECLARATION.matcher(body).matches()) {
         file = "import std.io\n\n" + PRELUDE.getOrDefault(name, "") + body + "\n";
       } else {
-        file = "import std.io\n\nfn main() -> Int {\n    let collection = [1, 2]\n    let scrutinee = 0\n"
-            + indent(body) + "\n    return 0\n}\n";
+        file = "import std.io\n\n" + PRELUDE.getOrDefault(name, "") + "fn main() -> Int {\n    let collection = [1, 2]\n    let scrutinee = 0\n"
+            + "    let maybe: Int? = none\n" + indent(body) + "\n    return 0\n}\n";
       }
       String result = CompilerCheck.check(file);
       if (!result.isEmpty()) {

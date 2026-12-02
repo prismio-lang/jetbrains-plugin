@@ -2,9 +2,8 @@ package io.prismio;
 
 import com.intellij.psi.PsiErrorElement;
 import com.intellij.psi.util.PsiTreeUtil;
-import com.intellij.testFramework.fixtures.BasePlatformTestCase;
 
-public class PrismioParsingTest extends BasePlatformTestCase {
+public class PrismioParsingTest extends PrismioPlatformTestCase {
   public void testParsesCorePrismioSyntaxWithoutErrors() {
     myFixture.configureByText(
         PrismioFileType.INSTANCE, "fn add(left: Int, right: Int) -> Int { return left + right }");

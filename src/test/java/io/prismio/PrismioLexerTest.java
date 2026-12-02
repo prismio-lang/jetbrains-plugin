@@ -2,6 +2,7 @@ package io.prismio;
 
 import com.intellij.psi.TokenType;
 import com.intellij.psi.tree.IElementType;
+import io.prismio.highlighter.PrismioSyntaxHighlighter;
 import io.prismio.lexer.PrismioLexer;
 import io.prismio.psi.PrismioTypes;
 import java.util.ArrayList;
@@ -435,6 +436,23 @@ public class PrismioLexerTest extends TestCase {
             return Result.Ok(t.0.1)
         }
         """);
+  }
+
+  public void testATagIsOneTokenAndALoopLabelIsNot() {
+    assertEquals(List.of("@derive", "(", "Eq", ")", "struct"), texts("@derive(Eq) struct"));
+    assertEquals(PrismioTypes.TAG, types("@test").get(0));
+    assertEquals(List.of("outer", "@", "for"), texts("outer@ for"));
+    assertEquals(List.of("break", "@", "outer"), texts("break@outer"));
+    assertEquals(new PrismioSyntaxHighlighter().getTokenHighlights(PrismioTypes.TAG)[0], PrismioSyntaxHighlighter.TAG);
+  }
+
+  /** `t.0.1` indexes a tuple twice; read as `t`, `.`, `0.1` it was coloured, and matched, as a float. */
+  public void testATupleIndexIsNotAFloat() {
+    assertEquals(List.of("t", ".", "0", ".", "1"), texts("t.0.1"));
+    assertEquals(List.of(PrismioTypes.IDENTIFIER, PrismioTypes.DOT, PrismioTypes.INTEGER, PrismioTypes.DOT,
+        PrismioTypes.INTEGER), types("t.0.1"));
+    assertEquals(List.of("0", "..", "0.5"), texts("0..0.5"));
+    assertEquals(List.of("x", "=", "1.5"), texts("x = 1.5"));
   }
 
   public void testLexerCoversEveryByteOfARealisticFile() {

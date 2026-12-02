@@ -1,6 +1,6 @@
 package io.prismio.settings;
 
-import com.intellij.testFramework.fixtures.BasePlatformTestCase;
+import io.prismio.PrismioPlatformTestCase;
 import com.intellij.ui.components.JBCheckBox;
 import io.prismio.toolchain.PrismioProjectSettings;
 import java.awt.Component;
@@ -13,7 +13,7 @@ import javax.swing.JComponent;
  * another compiler, is announced the moment the page is applied (the LSP side restarts the server on that message),
  * so the checkbox must not tell the user to restart the IDE.
  */
-public class PrismioSettingsConfigurableTest extends BasePlatformTestCase {
+public class PrismioSettingsConfigurableTest extends PrismioPlatformTestCase {
 
   private static JBCheckBox checkBox(Component component) {
     if (component instanceof JBCheckBox box) {

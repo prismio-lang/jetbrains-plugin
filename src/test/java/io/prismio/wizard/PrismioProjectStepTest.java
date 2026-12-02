@@ -3,7 +3,7 @@ package io.prismio.wizard;
 import com.intellij.ide.util.projectWizard.WizardContext;
 import com.intellij.ide.wizard.NewProjectWizardStep;
 import com.intellij.openapi.ui.DialogPanel;
-import com.intellij.testFramework.fixtures.BasePlatformTestCase;
+import io.prismio.PrismioPlatformTestCase;
 import com.intellij.ui.dsl.builder.BuilderKt;
 import io.prismio.toolchain.PrismioToolchainService;
 import java.nio.file.Files;
@@ -11,7 +11,7 @@ import java.nio.file.Path;
 import java.nio.file.attribute.PosixFilePermissions;
 import kotlin.Unit;
 
-public class PrismioProjectStepTest extends BasePlatformTestCase {
+public class PrismioProjectStepTest extends PrismioPlatformTestCase {
 
   /** Byte for byte what `prismio init demo` writes. */
   public void testManifestIsWhatInitWrites() {

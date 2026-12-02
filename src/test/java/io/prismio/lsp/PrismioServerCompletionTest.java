@@ -1,6 +1,6 @@
 package io.prismio.lsp;
 
-import com.intellij.testFramework.fixtures.BasePlatformTestCase;
+import io.prismio.PrismioPlatformTestCase;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,7 +16,7 @@ import java.util.List;
  * compiler repository's 01ed914 or later, and is skipped without {@code -Dprismio.checkout} and
  * {@code -Dprismio.compiler}.
  */
-public class PrismioServerCompletionTest extends BasePlatformTestCase {
+public class PrismioServerCompletionTest extends PrismioPlatformTestCase {
 
 
   @Override
@@ -35,6 +35,14 @@ public class PrismioServerCompletionTest extends BasePlatformTestCase {
       }
     } finally {
       super.tearDown();
+    }
+  }
+
+  /** Without the checkout and compiler there is no server to ask: every test here is skipped, not failed. */
+  @Override
+  protected void runTestRunnable(com.intellij.util.ThrowableRunnable<Throwable> testRunnable) throws Throwable {
+    if (corpus != null) {
+      super.runTestRunnable(testRunnable);
     }
   }
 

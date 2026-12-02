@@ -254,8 +254,17 @@ public class PrismioServerNavigationTest extends TestCase {
 
         fn main() -> Int { return 0 }
         """, Map.of()).definition();
-    assertEquals(io.toString(), 1, io.size());
-    assertTrue(io.toString(), io.get(0).startsWith("io.psm:"));
+    // `std.io` is a package, which has no file of its own: the import answers every file of it, and the IDE offers the choice.
+    assertEquals(io.toString(), List.of("display.psm", "input.psm", "number.psm", "output.psm"),
+        io.stream().map(place -> place.substring(0, place.indexOf(':'))).sorted().toList());
+    // A single module the program takes nothing from is not loaded, and still navigates.
+    List<String> math = new Doc("""
+        import std.ma<caret>th
+
+        fn main() -> Int { return 0 }
+        """, Map.of()).definition();
+    assertEquals(math.toString(), 1, math.size());
+    assertTrue(math.toString(), math.get(0).startsWith("math.psm:"));
     Map<String, String> project = Map.of("ir/expr.psm", "public fn emit() { }\n");
     List<String> whole = new Doc("import i<caret>r.expr\n\nfn main() -> Int { return 0 }\n", project).definition();
     List<String> leaf = new Doc("import ir.ex<caret>pr\n\nfn main() -> Int { return 0 }\n", project).definition();

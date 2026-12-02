@@ -4,11 +4,10 @@ import com.intellij.codeInsight.completion.CompletionType;
 import com.intellij.execution.filters.Filter;
 import com.intellij.execution.lineMarker.RunLineMarkerContributor;
 import com.intellij.psi.PsiElement;
-import com.intellij.testFramework.fixtures.BasePlatformTestCase;
 import io.prismio.execution.PrismioConsoleFilter;
 import io.prismio.execution.PrismioRunLineMarkerContributor;
 
-public class PrismioAdvancedFeaturesTest extends BasePlatformTestCase {
+public class PrismioAdvancedFeaturesTest extends PrismioPlatformTestCase {
   public void testConsoleFilterMatchesLocation() {
     myFixture.addFileToProject("src/main.psm", "fn main() {}\n");
     PrismioConsoleFilter filter = new PrismioConsoleFilter(getProject());

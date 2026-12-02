@@ -3,7 +3,6 @@ package io.prismio;
 import com.intellij.openapi.command.WriteCommandAction;
 import com.intellij.psi.PsiFile;
 import com.intellij.psi.codeStyle.CodeStyleManager;
-import com.intellij.testFramework.fixtures.BasePlatformTestCase;
 
 /**
  * Reformatting must not change what a file means.
@@ -14,13 +13,20 @@ import com.intellij.testFramework.fixtures.BasePlatformTestCase;
  * operators, so a blanket "no space after an identifier" rule turned
  * `a and b` into `aand b`.
  */
-public class PrismioFormatterTest extends BasePlatformTestCase {
+public class PrismioFormatterTest extends PrismioPlatformTestCase {
 
   private String reformat(String source) {
     PsiFile file = myFixture.configureByText(PrismioFileType.INSTANCE, source);
     WriteCommandAction.runWriteCommandAction(getProject(), (Runnable) () ->
         CodeStyleManager.getInstance(getProject()).reformat(file));
     return file.getText();
+  }
+
+  /** The bar that opens a closure on the first line of a block is not an operator continuing the `{` above it. */
+  public void testAClosureThatOpensItsBlockIsIndentedOnce() {
+    String source = "fn pick(k: Int) -> fn(Int) -> Int {\n    let f: fn(Int) -> Int = if (k > 2) {\n        |x: Int| x + 1\n"
+        + "    } else {\n        |x: Int| x * 2\n    }\n    return f\n}\n";
+    assertEquals(source, reformat(source));
   }
 
   /** Reformatting is idempotent and preserves every token, in order. */

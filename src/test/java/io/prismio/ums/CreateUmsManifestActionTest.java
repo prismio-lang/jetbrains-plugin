@@ -4,7 +4,7 @@ import com.intellij.openapi.application.WriteAction;
 import com.intellij.psi.PsiDirectory;
 import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiFile;
-import com.intellij.testFramework.fixtures.BasePlatformTestCase;
+import io.prismio.PrismioPlatformTestCase;
 import io.prismio.toolchain.PrismioProjectSettings;
 import io.prismio.wizard.PrismioProjectFiles;
 import java.nio.charset.StandardCharsets;
@@ -14,7 +14,7 @@ import java.nio.file.Path;
  * New | UMS Manifest writes the version of the compiler the project uses, as `prismio init` does. It wrote
  * {@code prismio = "0.1.0"} whatever the compiler was.
  */
-public class CreateUmsManifestActionTest extends BasePlatformTestCase {
+public class CreateUmsManifestActionTest extends PrismioPlatformTestCase {
 
   public void testTheFallbackIsThisReleasesCompiler() {
     assertEquals("0.2.0", PrismioProjectFiles.FALLBACK_VERSION);

@@ -80,6 +80,10 @@ public final class PrismioSyntaxHighlighter extends SyntaxHighlighterBase {
   public static final TextAttributesKey DOC_COMMENT = createTextAttributesKey(
       "PRISMIO_DOC_COMMENT", DefaultLanguageHighlighterColors.DOC_COMMENT);
 
+  /** `@derive`, `@test`: the language server does not index tags, so this colour is the one they keep. */
+  public static final TextAttributesKey TAG =
+      createTextAttributesKey("PRISMIO_TAG", DefaultLanguageHighlighterColors.METADATA);
+
   // Identifiers
   public static final TextAttributesKey IDENTIFIER =
       createTextAttributesKey("PRISMIO_IDENTIFIER", DefaultLanguageHighlighterColors.IDENTIFIER);
@@ -128,6 +132,7 @@ public final class PrismioSyntaxHighlighter extends SyntaxHighlighterBase {
       createTextAttributesKey("PRISMIO_BAD_CHARACTER", HighlighterColors.BAD_CHARACTER);
 
   // Key arrays for faster lookup
+  private static final TextAttributesKey[] TAG_KEYS = new TextAttributesKey[] {TAG};
   private static final TextAttributesKey[] KEYWORD_KEYS = new TextAttributesKey[] {KEYWORD};
   private static final TextAttributesKey[] TYPE_KEYS = new TextAttributesKey[] {BUILTIN_TYPE};
   private static final TextAttributesKey[] STDLIB_TYPE_KEYS =
@@ -207,6 +212,9 @@ public final class PrismioSyntaxHighlighter extends SyntaxHighlighterBase {
     if (tokenType.equals(PrismioTypes.OPTIONAL) || tokenType.equals(PrismioTypes.AT)) {
       return OPERATOR_KEYS;
     }
+
+    if (tokenType.equals(PrismioTypes.TAG))
+      return TAG_KEYS;
 
     // Comments
     if (tokenType.equals(PrismioTypes.LINE_COMMENT))
