@@ -37,7 +37,9 @@ Code are the server's, and need a toolchain that ships 0.3.0.
 - After a `.` the list holds what is written for the value's type: its fields, methods and properties. `n.` on an `Int`
   no longer lists every library function that takes a count or a descriptor first, a `String` is not offered the file
   system, and a `T?` offers only what is written for optionals. A `Vec` or `HashMap` keeps the operations its module
-  writes as functions, and your own functions on your own types are still offered.
+  writes as functions, and your own functions on your own types are still offered. `std.term`'s colour methods are not
+  on a bare `s.` until the file imports it (a letter after the dot finds them, with the import), the core traits'
+  methods (`eq`, `cmp`, `hash`, `show`) come last, `t.` on a tuple offers `0`, `1`, and `1.` offers nothing.
 
 ### Fixed
 

@@ -63,8 +63,9 @@
         <h3>0.3.0</h3>
         <ul>
             <li>Completion after <code>.</code> offers what the value's type declares, not every library function that
-                happens to take it first; <code>@</code> lists the tags that fit there (both need a toolchain built from
-                the same change)</li>
+                happens to take it first, terminal colours only once <code>std.term</code> is imported or a letter is
+                typed, and a tuple's elements; <code>@</code> lists the tags that fit there (all need a toolchain built
+                from the same change)</li>
             <li><code>build.ums</code> has its own colours, with outer sections in blue and bare values such as
                 <code>performance</code> coloured</li>
             <li>Fixed: Reformat Code in <code>build.ums</code> pulled lines inside <code>[</code> and <code>(</code> back to

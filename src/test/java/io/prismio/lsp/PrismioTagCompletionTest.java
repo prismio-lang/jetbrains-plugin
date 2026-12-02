@@ -73,7 +73,7 @@ public class PrismioTagCompletionTest extends BasePlatformTestCase {
     fail("`@der` never completed to `derive`; offered " + offered + ", text: " + myFixture.getEditor().getDocument().getText());
   }
 
-  private static boolean hasTags(String compiler) throws Exception {
+  static boolean hasTags(String compiler) throws Exception {
     ProcessBuilder builder = new ProcessBuilder(compiler, "dump-tags");
     builder.environment().put("PRISMIO_INTERNAL_HOSTED", "1");
     builder.redirectError(ProcessBuilder.Redirect.DISCARD);
