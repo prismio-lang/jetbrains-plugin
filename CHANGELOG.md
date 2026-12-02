@@ -5,7 +5,12 @@ What changes in the Prismio plugin for JetBrains IDEs. The format follows
 
 ## [Unreleased]
 
-Nothing changes in the plugin for the compiler's 0.3.0 syntax (nested structs, destructuring `let`, tuples, `if` and `match`
+With a 0.3.0 toolchain the server colours a named argument's label (`area(height: 3)`) as the parameter it names, shows that
+parameter on hover and finds it with Go to Declaration, Find Usages and Rename; a read of a name known to hold a value
+(`if x != none { x }`) shows the value's type, not the optional. Not yet: the name after `@` (`@derive`) keeps the lexer's
+colour for `@`; the server does not index tags.
+
+Nothing else changes in the plugin for the compiler's 0.3.0 syntax (nested structs, destructuring `let`, tuples, `if` and `match`
 as values, `?`, and `match` without parentheses or braces): it is made of tokens the lexer already has, and the lexer test now
 reads each (`..` in a pattern, `?`, `=>` ending an arm, `struct` as a field's type). Outline, hover, completion and Reformat
 Code are the server's, and need a toolchain that ships 0.3.0.
