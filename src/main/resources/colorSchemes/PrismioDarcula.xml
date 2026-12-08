@@ -1,5 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list>
+    <option name="PRISMIO_KEYWORD">
+        <value>
+            <option name="FOREGROUND" value="EB6F6E"/>
+        </value>
+    </option>
+    <option name="PRISMIO_CONTEXTUAL_KEYWORD">
+        <value>
+            <option name="FOREGROUND" value="DF7373"/>
+        </value>
+    </option>
+    <option name="PRISMIO_BOOLEAN">
+        <value>
+            <option name="FOREGROUND" value="D9946A"/>
+        </value>
+    </option>
+    <option name="PRISMIO_TYPE">
+        <value>
+            <option name="FOREGROUND" value="4EC9B0"/>
+        </value>
+    </option>
+    <option name="PRISMIO_STDLIB_TYPE">
+        <value>
+            <option name="FOREGROUND" value="4EC9B0"/>
+        </value>
+    </option>
+    <option name="PRISMIO_STRUCT">
+        <value>
+            <option name="FOREGROUND" value="4EC9B0"/>
+        </value>
+    </option>
+    <option name="PRISMIO_ENUM">
+        <value>
+            <option name="FOREGROUND" value="4EC9B0"/>
+        </value>
+    </option>
+    <option name="PRISMIO_TRAIT">
+        <value>
+            <option name="FOREGROUND" value="4EC9B0"/>
+            <option name="FONT_TYPE" value="2"/>
+        </value>
+    </option>
+    <option name="PRISMIO_TYPE_REFERENCE">
+        <value>
+            <option name="FOREGROUND" value="4EC9B0"/>
+        </value>
+    </option>
+    <option name="PRISMIO_FUNCTION_DECL">
+        <value>
+            <option name="FOREGROUND" value="DFC276"/>
+        </value>
+    </option>
     <option name="PRISMIO_FUNCTION_CALL">
         <value>
             <option name="FOREGROUND" value="C6B86A"/>
@@ -8,6 +59,74 @@
     <option name="PRISMIO_METHOD_CALL">
         <value>
             <option name="FOREGROUND" value="C6B86A"/>
+        </value>
+    </option>
+    <option name="PRISMIO_PARAMETER">
+        <value>
+            <option name="FOREGROUND" value="B8C5D6"/>
+        </value>
+    </option>
+    <option name="PRISMIO_FIELD">
+        <value>
+            <option name="FOREGROUND" value="9FB4CC"/>
+        </value>
+    </option>
+    <option name="PRISMIO_CONSTANT">
+        <value>
+            <option name="FOREGROUND" value="B8A3D9"/>
+        </value>
+    </option>
+    <option name="PRISMIO_ENUM_VARIANT">
+        <value>
+            <option name="FOREGROUND" value="95C0D8"/>
+        </value>
+    </option>
+    <option name="PRISMIO_IMPORT_PATH">
+        <value>
+            <option name="FOREGROUND" value="98AAB9"/>
+        </value>
+    </option>
+    <option name="PRISMIO_TAG">
+        <value>
+            <option name="FOREGROUND" value="D1A966"/>
+        </value>
+    </option>
+    <option name="PRISMIO_STRING">
+        <value>
+            <option name="FOREGROUND" value="7FB878"/>
+        </value>
+    </option>
+    <option name="PRISMIO_CHAR">
+        <value>
+            <option name="FOREGROUND" value="8DC286"/>
+        </value>
+    </option>
+    <option name="PRISMIO_NUMBER">
+        <value>
+            <option name="FOREGROUND" value="76B0DB"/>
+        </value>
+    </option>
+    <option name="PRISMIO_OPERATOR">
+        <value>
+            <option name="FOREGROUND" value="9AA5B4"/>
+        </value>
+    </option>
+    <option name="PRISMIO_LINE_COMMENT">
+        <value>
+            <option name="FOREGROUND" value="6F7883"/>
+            <option name="FONT_TYPE" value="2"/>
+        </value>
+    </option>
+    <option name="PRISMIO_BLOCK_COMMENT">
+        <value>
+            <option name="FOREGROUND" value="6F7883"/>
+            <option name="FONT_TYPE" value="2"/>
+        </value>
+    </option>
+    <option name="PRISMIO_DOC_COMMENT">
+        <value>
+            <option name="FOREGROUND" value="638F6A"/>
+            <option name="FONT_TYPE" value="2"/>
         </value>
     </option>
     <option name="UMS_SECTION">

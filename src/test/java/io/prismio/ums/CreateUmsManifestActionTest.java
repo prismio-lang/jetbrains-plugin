@@ -17,7 +17,7 @@ import java.nio.file.Path;
 public class CreateUmsManifestActionTest extends PrismioPlatformTestCase {
 
   public void testTheFallbackIsThisReleasesCompiler() {
-    assertEquals("0.2.0", PrismioProjectFiles.FALLBACK_VERSION);
+    assertEquals("0.3.0", PrismioProjectFiles.FALLBACK_VERSION);
   }
 
   public void testNoCompilerOrOneThatDoesNotAnswerGivesTheFallback() {

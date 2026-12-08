@@ -60,54 +60,32 @@
     ]]></description>
 
     <change-notes><![CDATA[
-        <h3>0.3.0</h3>
+        <p>0.3.0, for Prismio 0.3.0. The plugin still works with a 0.2.0 toolchain; what the compiler answers needs 0.3.0.</p>
+        <h3>Added</h3>
         <ul>
-            <li>Completion after <code>.</code> offers what the value's type declares, not every library function that
-                happens to take it first, terminal colours only once <code>std.term</code> is imported or a letter is
-                typed, and a tuple's elements; <code>@</code> lists the tags that fit there (all need a toolchain built
-                from the same change)</li>
-            <li><code>build.ums</code> has its own colours, with outer sections in blue and bare values such as
-                <code>performance</code> coloured</li>
-            <li>Fixed: Reformat Code in <code>build.ums</code> pulled lines inside <code>[</code> and <code>(</code> back to
-                the block's edge</li>
-            <li>With a 0.3.0 toolchain: a named argument's label (<code>area(height: 3)</code>) is coloured as the parameter it names, shows it on hover and
-                finds it with Go to Declaration, Find Usages and Rename; a name known to hold a value
-                (<code>if x != none { x }</code>) shows the value's type</li>
-            <li>Completion in <code>build.ums</code> knows profiles, <code>build</code> and the bare <code>runtime = none</code>
-                words</li>
-            <li>Tags (<code>@derive</code>, <code>@test</code>) have their own colour</li>
-            <li>Fixed: the live templates were never loaded by the IDE. They are now, with <code>derive</code>,
-                <code>ifsome</code>, <code>matcho</code> and <code>named</code> new, and none is offered after a <code>.</code> or <code>@</code>, or on an <code>import</code> line</li>
-            <li>With a 0.3.0 toolchain: hover shows a parameter's default, and go to declaration works on
-                <code>import std.io</code> and on a nested struct's type (<code>Window.size</code>)</li>
-            <li>Fixed: <code>t.0.1</code> was coloured as a float; formatting without the server over-indented a closure
-                that opens a block</li>
+            <li>In <code>build.ums</code>, completion opens by itself after <code>= </code>, and lists the profiles that
+                <code>defaultProfile</code> and <code>inherits</code> can name</li>
+            <li><code>@</code> lists the tags that fit there, and tags have their own colour</li>
+            <li><code>build.ums</code> has its own colours, with outer sections in blue</li>
+            <li>Live templates <code>derive</code>, <code>ifsome</code>, <code>matcho</code> and <code>named</code></li>
+            <li>A named argument's label works with hover, Go to Declaration, Find Usages and Rename</li>
+            <li>Hover shows a parameter's default; go to declaration works on <code>import std.io</code> and on a nested
+                struct's type</li>
         </ul>
-        <h3>0.2.0</h3>
+        <h3>Changed</h3>
         <ul>
-            <li>Errors, completion, hover, parameter and type hints, go to declaration (also into the standard library),
-                find usages, rename, structure view, Go to Symbol and imports come from the compiler's language server
-                (<code>prismio lsp</code>), so they follow the toolchain you pick</li>
-            <li>Names are coloured from the server's semantic tokens</li>
-            <li>Reformat Code uses <code>prismio fmt</code>, the same rules as the command line</li>
-            <li>Highlighting for the 0.2.0 language: function markers, <code>Int&lt;N&gt;</code> and the float types,
-                typed pointers, <code>async</code>/<code>await</code>, <code>is</code>/<code>not</code>, <code>codeset</code> and more</li>
-            <li><code>build.ums</code>: <code>const</code>, <code>enum</code> and <code>${}</code> interpolation</li>
-            <li>Fixed: live templates wrote <code>;</code> and an unparenthesised <code>match</code>; Rename, Highlight
-                Usages and Reformat Code did nothing in a <code>.psm</code> file; Enter after <code>{</code> indented twice</li>
-            <li>Removed the Mutable Variable colour, which the compiler does not report</li>
-            <li>Requires a 2026.2 IDE and a Prismio 0.2.0 toolchain</li>
+            <li>Profiles are named without quotes, <code>defaultProfile = release</code>; a quoted name is an error</li>
+            <li>Reformat Code writes two or more <code>authors</code> one per line, and leaves a single one as you wrote it</li>
+            <li>Completion after <code>.</code> offers only what the value's type declares</li>
+            <li>The default colour schemes set every Prismio colour</li>
+            <li>New projects name Prismio 0.3.0 when no compiler answers</li>
         </ul>
-        <h3>0.1.0</h3>
-        <p>First release.</p>
+        <h3>Fixed</h3>
         <ul>
-            <li>Highlighting, formatting and folding for <code>.psm</code> and <code>build.ums</code></li>
-            <li>Type-aware completion with automatic imports</li>
-            <li>Compiler errors as you type, with import quick fixes</li>
-            <li>Go to declaration, find usages and rename</li>
-            <li>Parameter hints and inline type hints</li>
-            <li>Run configurations created from <code>build.ums</code>, with coloured output</li>
-            <li>New Project wizard and New | UMS Manifest</li>
+            <li>Live templates were never loaded by the IDE</li>
+            <li>Reformat Code in <code>build.ums</code> pulled lines inside <code>[</code> and <code>(</code> back to the block's edge</li>
+            <li><code>t.0.1</code> was coloured as a float</li>
+            <li>Formatting without the language server over-indented a closure that opens a block</li>
         </ul>
     ]]></change-notes>
 

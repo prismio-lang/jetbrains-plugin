@@ -1,1 +1,1 @@
-rootProject.name = "Prismio-Jetbrains"
+rootProject.name = "prismio-jetbrains"

@@ -15,7 +15,7 @@ import org.jetbrains.annotations.Nullable;
 public final class PrismioProjectFiles {
 
   /** The compiler version a manifest names when no compiler answers {@code --version}: the one this plugin was built with. */
-  public static final String FALLBACK_VERSION = "0.2.0";
+  public static final String FALLBACK_VERSION = "0.3.0";
 
   private static final String MAIN = """
       import std.io

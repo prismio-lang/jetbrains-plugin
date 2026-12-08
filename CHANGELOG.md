@@ -3,7 +3,7 @@
 What changes in the Prismio plugin for JetBrains IDEs. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [0.3.0] - 2026-12-03
+## [0.3.0] - 2026-12-08
 
 For the compiler's 0.3.0; the version follows it. The plugin still works with a 0.2.0 toolchain, and the answers below need 0.3.0.
 
@@ -18,6 +18,8 @@ Code are the server's, and need a toolchain that ships 0.3.0.
 
 ### Added
 
+- In `build.ums`, completion opens by itself after `= `, so the values of `optimization`, `runtime` and the profiles
+  `defaultProfile` and `inherits` can name are listed without Ctrl+Space. The values are the 0.3.0 server's.
 - Typing `@` lists the tags that can be written there, each with what it does: `@derive` above a struct, `@unroll` in
   front of a loop, nothing after a loop label (`outer@`).
 - `build.ums` colours: outer sections in blue, and their own colours for nested blocks, keys, calls, bare values
@@ -40,6 +42,10 @@ Code are the server's, and need a toolchain that ships 0.3.0.
   writes as functions, and your own functions on your own types are still offered. `std.term`'s colour methods are not
   on a bare `s.` until the file imports it (a letter after the dot finds them, with the import), the core traits'
   methods (`eq`, `cmp`, `hash`, `show`) come last, `t.` on a tuple offers `0`, `1`, and `1.` offers nothing.
+- With a 0.3.0 toolchain a profile is named without quotes (`defaultProfile = release`, `inherits = release`) and a quoted
+  name is an error; Reformat Code writes two or more `authors` one per line and keeps a single one as written.
+- The default light and dark schemes set a colour for every Prismio key.
+- New projects and New | UMS Manifest name Prismio 0.3.0 when no compiler answers, not 0.2.0.
 
 ### Fixed
 
