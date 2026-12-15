@@ -83,7 +83,7 @@ public final class PrismioWords {
       "export", "naked", "section", "align", "repr", "packed",
       "volatile",
       "codeset", "typelist", "workload", "setup", "measure", "asm",
-      "module", "prelude", "part", "freestanding", "runtime", "lang");
+      "module", "prelude", "part", "freestanding", "runtime", "unsafe");
 
   /**
    * Built-in types — {@code typeFromSemKey} and {@code typeFromAnnotation} in
