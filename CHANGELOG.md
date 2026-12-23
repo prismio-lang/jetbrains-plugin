@@ -9,6 +9,7 @@ What changes in the Prismio plugin for JetBrains IDEs. The format follows
 
 - The verification words (`requires`, `ensures`, `invariant`, `decreases`, `old`, `forall`, `exists`, `ghost`, `lemma`,
   `prove`) and `using` are coloured where the compiler reads them as keywords; elsewhere they stay names.
+- `I128` and `U128` are coloured as built-in types.
 
 ### Changed
 

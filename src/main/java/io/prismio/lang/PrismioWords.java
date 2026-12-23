@@ -105,8 +105,8 @@ public final class PrismioWords {
    */
   public static final Set<String> BUILTIN_TYPES = Set.of(
       "Int", "UInt", "Float", "Bool", "Char", "String", "Ptr", "Void",
-      "I8", "I16", "I32", "I64", "Isize",
-      "U8", "U16", "U32", "U64", "Usize",
+      "I8", "I16", "I32", "I64", "I128", "Isize",
+      "U8", "U16", "U32", "U64", "U128", "Usize",
       "F16", "F32", "F64", "F128", "BF16");
 
   /**
