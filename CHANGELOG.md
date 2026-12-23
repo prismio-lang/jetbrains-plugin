@@ -3,6 +3,18 @@
 What changes in the Prismio plugin for JetBrains IDEs. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- The verification words (`requires`, `ensures`, `invariant`, `decreases`, `old`, `forall`, `exists`, `ghost`, `lemma`,
+  `prove`) and `using` are coloured where the compiler reads them as keywords; elsewhere they stay names.
+
+### Changed
+
+- The `named` live template writes `area(height = 3)`, the spelling of the next compiler. Compiler 0.3.0 wrote
+  `area(height: 3)`.
+
 ## [0.3.0] - 2026-12-08
 
 For the compiler's 0.3.0; the version follows it. The plugin still works with a 0.2.0 toolchain, and the answers below need 0.3.0.

@@ -248,7 +248,7 @@
     </template>
 
     <!-- Named argument -->
-    <template name="named" value="$FUNCTION$($PARAM$: $ARG$)$END$"
+    <template name="named" value="$FUNCTION$($PARAM$ = $ARG$)$END$"
               description="Call with a named argument"
               toReformat="true"
               toShortenFQNames="true">

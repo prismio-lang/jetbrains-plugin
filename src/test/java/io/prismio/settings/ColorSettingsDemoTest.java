@@ -71,7 +71,13 @@ public class ColorSettingsDemoTest extends TestCase {
     Path root = Files.createTempDirectory("prismio-ums-demo");
     try {
       Path project = Files.createDirectories(root.resolve("project"));
-      Files.createDirectories(root.resolve("json"));
+      // The demo depends on `../json`, so that has to be a package with a library.
+      Path json = Files.createDirectories(root.resolve("json"));
+      Files.writeString(json.resolve("build.ums"), """
+          project { name = "json" version = "1.2.0" prismio = "0.3.0" }
+          targets { library("json") { entry = "json.psm" } }
+          """);
+      Files.writeString(json.resolve("json.psm"), "public fn parse() -> Int { return 0 }\n");
       Files.createDirectories(project.resolve("src"));
       Files.createDirectories(project.resolve("c/include"));
       Files.createDirectories(project.resolve("tools"));
