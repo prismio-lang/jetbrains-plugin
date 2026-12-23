@@ -1,5 +1,6 @@
 package io.prismio.lexer;
 
+import java.util.Set;
 import com.intellij.lexer.LexerBase;
 import com.intellij.psi.TokenType;
 import com.intellij.psi.tree.IElementType;
@@ -271,6 +272,19 @@ public final class PrismioLexer extends LexerBase {
     }
     // `setup { }` and `measure { }`: the clauses of a workload, read as one before a block.
     boolean workloadClause = text.equals("setup") || text.equals("measure");
+    switch (text) {
+      case "requires", "ensures", "invariant", "decreases", "old", "forall", "exists", "ghost", "lemma", "prove":
+        return !isVerificationWord(text);
+      default:
+        break;
+    }
+    // `fn(using Html)`: the first parameter of a function type, with a type after the word.
+    if (text.equals("using")) {
+      int at = skipWhitespaceBackward(tokenStart);
+      boolean first = at > 0 && buffer.charAt(at - 1) == '('
+          && wordEndingAt(skipWhitespaceBackward(at - 1)).equals("fn");
+      return !first || wordStartingAt(skipBlanks(tokenEnd)).isEmpty();
+    }
     boolean async = text.equals("async");
     boolean scope = text.equals("scope");
     // Words that are markers only when another word follows: `hot fn`, `const CELLS`. A
@@ -299,6 +313,54 @@ public final class PrismioLexer extends LexerBase {
           && (at + 2 == bufferEnd || !isIdentifierPart(buffer.charAt(at + 2))));
     }
     return !(Character.isLetter(next) || next == '_');
+  }
+
+  /**
+   * The verification words, each read by what follows it on its line ({@code atSpecFn},
+   * {@code atProve}, {@code atQuantifier} and {@code parseContractClauses} in
+   * src/parse/contracts.psm): {@code ghost fn}, {@code forall i in}, {@code old(x)},
+   * {@code prove x > 0}, {@code requires x > 0}.
+   */
+  private boolean isVerificationWord(String text) {
+    int at = skipBlanks(tokenEnd);
+    if (text.equals("old")) {
+      return at < bufferEnd && buffer.charAt(at) == '(';
+    }
+    if (at == tokenEnd || at >= bufferEnd) {
+      return false;
+    }
+    String next = wordStartingAt(at);
+    if (text.equals("ghost") || text.equals("lemma")) {
+      return next.equals("fn");
+    }
+    if (text.equals("forall") || text.equals("exists")) {
+      return !next.isEmpty() && wordStartingAt(skipBlanks(at + next.length())).equals("in");
+    }
+    // A clause or `prove`: an expression has to stand apart. `old and x`, `requires == 1` and
+    // `ensures - 1` use the word as a name.
+    if (Set.of("and", "or", "as", "in", "is").contains(next)) {
+      return false;
+    }
+    char first = buffer.charAt(at);
+    char second = at + 1 < bufferEnd ? buffer.charAt(at + 1) : ' ';
+    return !next.isEmpty() || first == '(' || first == '"'
+        || (first == '!' && second != '=')
+        || (first == '-' && isIdentifierPart(second));
+  }
+
+  private int skipBlanks(int at) {
+    while (at < bufferEnd && (buffer.charAt(at) == ' ' || buffer.charAt(at) == '\t')) {
+      at++;
+    }
+    return at;
+  }
+
+  private String wordStartingAt(int start) {
+    int end = start;
+    while (end < bufferEnd && buffer.charAt(end) < 128 && isIdentifierPart(buffer.charAt(end))) {
+      end++;
+    }
+    return buffer.subSequence(start, end).toString();
   }
 
   /**

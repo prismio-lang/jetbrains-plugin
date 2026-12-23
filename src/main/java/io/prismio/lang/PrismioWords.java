@@ -71,6 +71,12 @@ public final class PrismioWords {
    * in {@code src/parse/decl.psm}; docs/PTR_PLAN.md). It is a qualifier only inside a
    * {@code Ptr<...>} argument list and only when a type follows, so the lexer decides it by its
    * neighbours rather than by this table alone.
+   *
+   * <p>The verification words are those of {@code src/parse/contracts.psm}: the clauses
+   * {@code requires}, {@code ensures}, {@code invariant} and {@code decreases} before a block,
+   * {@code old(x)} inside a clause, {@code forall i in} and {@code exists i in},
+   * {@code ghost fn}, {@code lemma fn} and the statement {@code prove e}. All are names elsewhere, as is {@code using}, which is read only in a receiver
+   * function type, {@code fn(using Html) -> Void} ({@code src/parse/decl.psm}).
    */
   public static final Set<String> CONTEXTUAL_KEYWORDS = Set.of(
       "public", "private", "internal",
@@ -83,7 +89,8 @@ public final class PrismioWords {
       "export", "naked", "section", "align", "repr", "packed",
       "volatile",
       "codeset", "typelist", "workload", "setup", "measure", "asm",
-      "module", "prelude", "part", "freestanding", "runtime", "unsafe");
+      "module", "prelude", "part", "freestanding", "runtime", "unsafe", "using",
+      "requires", "ensures", "invariant", "decreases", "old", "forall", "exists", "ghost", "lemma", "prove");
 
   /**
    * Built-in types — {@code typeFromSemKey} and {@code typeFromAnnotation} in

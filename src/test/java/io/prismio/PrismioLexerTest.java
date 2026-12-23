@@ -476,4 +476,35 @@ public class PrismioLexerTest extends TestCase {
         }
         """);
   }
+
+  /** A verification word is a keyword where the compiler reads one, and a name everywhere else. */
+  public void testVerificationWordsAreKeywordsOnlyInTheirPlaces() {
+    String keywords = "ghost fn a() requires x > 0 ensures old(x) == 1 decreases -x {\n"
+        + "  while x invariant forall i in 0..<n: i < n { prove (x > 0) } }\n";
+    for (String word : List.of("ghost", "requires", "ensures", "old", "decreases", "invariant", "forall", "prove")) {
+      assertEquals(word, PrismioTypes.CONTEXTUAL_KEYWORD, typeOf(keywords, word));
+    }
+    String names = "let old = exists(path)\nprove(old)\nrequires = 1\nif ghost and lemma == forall { }\n";
+    for (String word : List.of("old", "exists", "prove", "requires", "ghost", "lemma", "forall")) {
+      assertEquals(word, PrismioTypes.IDENTIFIER, typeOf(names, word));
+    }
+  }
+
+  public void testUsingIsAKeywordOnlyInAReceiverFunctionType() {
+    assertEquals(PrismioTypes.CONTEXTUAL_KEYWORD, typeOf("fn page(body: fn(using Html) -> Void)", "using"));
+    assertEquals(PrismioTypes.IDENTIFIER, typeOf("let using = f(using)", "using"));
+    assertEquals(PrismioTypes.IDENTIFIER, typeOf("g: fn(using)", "using"));
+  }
+
+  private static IElementType typeOf(String source, String word) {
+    PrismioLexer lexer = new PrismioLexer();
+    lexer.start(source);
+    while (lexer.getTokenType() != null) {
+      if (source.substring(lexer.getTokenStart(), lexer.getTokenEnd()).equals(word)) {
+        return lexer.getTokenType();
+      }
+      lexer.advance();
+    }
+    return null;
+  }
 }
